@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>迈阿密极速 · 写实 3D 超跑展厅与开放飙车沙盒</title>
+    <style>:root{--glass:#0e0f16bd;--border:#ffffff24;--accent:#f3b26b;--accent-2:#e56a8c;--text:#f5f7fb;--muted:#ebf0fab8}*{box-sizing:border-box;margin:0;padding:0}html,body{width:100vw;height:100vh;color:var(--text);-webkit-font-smoothing:antialiased;background:#0d0e13;font-family:PingFang SC,Microsoft YaHei,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;overflow:hidden}canvas{width:100%;height:100%;display:block}#loader{z-index:40;background:radial-gradient(at 50% 45%,#1d1a28 0%,#0b0c12 75%);flex-direction:column;justify-content:center;align-items:center;gap:12px;transition:opacity .3s;display:flex;position:fixed;inset:0}#loader.hidden{opacity:0;pointer-events:none}#loader .title{letter-spacing:.24em;color:#fff;font-size:22px;font-weight:700}#loader .sub{letter-spacing:.08em;color:var(--muted);font-size:13px}.spinner{border:2px solid #ffffff29;border-top-color:var(--accent);border-radius:50%;width:28px;height:28px;animation:.7s linear infinite spin}@keyframes spin{to{transform:rotate(360deg)}}#topbar{z-index:15;pointer-events:none;justify-content:space-between;align-items:center;display:flex;position:fixed;top:14px;left:18px;right:18px}.brand-card{pointer-events:auto;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:14px;align-items:center;gap:12px;padding:9px 15px;display:flex}.brand-title{letter-spacing:.12em;color:#fff;font-size:15px;font-weight:700}.brand-sub{letter-spacing:.04em;color:var(--accent);margin-top:2px;font-size:11px}.live-metrics{pointer-events:auto;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--border);color:var(--muted);border-radius:999px;align-items:center;gap:10px;padding:8px 16px;font-size:12px;display:flex}.live-metrics b{color:#fff;font-variant-numeric:tabular-nums}.metric-sep{background:var(--border);width:1px;height:12px}#garage-panel{z-index:15;background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:16px;flex-direction:column;gap:8px;width:268px;padding:12px;display:flex;position:fixed;top:76px;bottom:76px;left:18px;overflow:hidden}.panel-head{border-bottom:1px solid #ffffff14;justify-content:space-between;align-items:center;padding-bottom:6px;display:flex}.panel-head h2{letter-spacing:.08em;color:var(--muted);font-size:12px;font-weight:600}.panel-head span{color:var(--accent);font-size:11px;font-weight:600}#asset-list{flex-direction:column;flex:1;gap:6px;padding-right:2px;display:flex;overflow-y:auto}#asset-list::-webkit-scrollbar{width:4px}#asset-list::-webkit-scrollbar-thumb{background:#ffffff2e;border-radius:99px}.asset-item{text-align:left;cursor:pointer;color:#fff;background:#ffffff0a;border:1px solid #ffffff12;border-radius:11px;width:100%;padding:8px 10px;transition:all .16s}.asset-item:hover{background:#ffffff1a;border-color:#ffffff38}.asset-item.active{background:linear-gradient(135deg,#f3b26b38,#e56a8c29);border-color:#f3b26bad}.asset-badge{letter-spacing:.04em;color:var(--accent);margin-bottom:2px;font-size:10px;font-weight:600}.asset-item.landmark .asset-badge{color:#7ae2ff}.asset-item.classic .asset-badge{color:#a7d9c9}.asset-name{justify-content:space-between;align-items:center;font-size:13.5px;font-weight:600;display:flex}.asset-tris{color:var(--muted);font-variant-numeric:tabular-nums;font-size:10.5px;font-weight:500}.asset-sub{color:var(--muted);margin-top:2px;font-size:11px}#lab-panel{z-index:15;background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:16px;flex-direction:column;gap:11px;width:296px;padding:14px;display:flex;position:fixed;top:76px;right:18px}.spec-title{font-size:18px;font-weight:700}.spec-sub{color:var(--accent);margin-top:2px;font-size:12px}.spec-desc{color:var(--muted);margin-top:6px;font-size:11.5px;line-height:1.55}.stat-bars{flex-direction:column;gap:6px;margin-top:6px;display:flex}.stat-row{color:var(--muted);grid-template-columns:44px 1fr 28px;align-items:center;gap:8px;font-size:11.5px;display:grid}.bar-bg{background:#ffffff1a;border-radius:99px;height:5px;overflow:hidden}.bar-fill{background:linear-gradient(90deg, var(--accent-2), var(--accent));border-radius:99px;height:100%;transition:width .3s}.lab-section{border-top:1px solid #ffffff1a;flex-direction:column;gap:8px;padding-top:10px;display:flex}.lab-label{letter-spacing:.06em;color:var(--muted);font-size:11px;font-weight:700}.poly-compare{background:#00000047;border:1px solid #ffffff14;border-radius:10px;grid-template-columns:1fr 1fr;gap:6px;padding:8px 10px;display:grid}.poly-col .k{color:var(--muted);font-size:10.5px}.poly-col .v{font-variant-numeric:tabular-nums;margin-top:2px;font-size:13px;font-weight:700}.poly-col .v.good{color:#7ef2b8}.btn-grid{grid-template-columns:1fr 1fr;gap:6px;display:grid}.lab-btn{color:#eef2fa;cursor:pointer;background:#ffffff12;border:1px solid #ffffff24;border-radius:9px;padding:7px 8px;font-size:11.5px;font-weight:600;transition:all .15s}.lab-btn:hover{background:#ffffff24}.lab-btn.active{color:#11131a;background:#fff;border-color:#fff}.lab-btn:disabled{opacity:.35;cursor:not-allowed}#bottom-bar{z-index:15;pointer-events:none;justify-content:space-between;align-items:center;display:flex;position:fixed;bottom:16px;left:18px;right:18px}.cam-dock{pointer-events:auto;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:999px;gap:6px;padding:6px 8px;display:flex}.dock-btn{color:#e8ecf5;cursor:pointer;background:0 0;border:1px solid #0000;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:600;transition:all .15s}.dock-btn:hover{background:#ffffff1a}.dock-btn.active{color:#111;background:#fff}#drive-cta{pointer-events:auto;color:#120d14;letter-spacing:.06em;background:linear-gradient(135deg,#f3b26b,#e56a8c);border-radius:999px;align-items:center;gap:8px;padding:11px 22px;font-size:13px;font-weight:800;text-decoration:none;transition:transform .18s,box-shadow .18s;display:inline-flex;box-shadow:0 10px 26px #e56a8c61}#drive-cta:hover{transform:translateY(-2px);box-shadow:0 14px 32px #f3b26b73}#model-toast{z-index:25;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--accent);color:#fff;opacity:0;pointer-events:none;background:#0e0f16db;border-radius:999px;padding:7px 16px;font-size:12px;transition:opacity .2s;position:fixed;top:76px;left:50%;transform:translate(-50%)}#model-toast.show{opacity:1}@media (width<=960px){#garage-panel{width:220px}#lab-panel{width:245px}}</style>
+    <script type="module" crossorigin src="./assets/main-y9_XMvwk.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/meshy-catalog-BrNSVE9Q.js">
+  </head>
+  <body>
+    <div id="loader">
+      <div class="spinner"></div>
+      <div class="title">迈阿密极速 · VICE DRIVE</div>
+      <div class="sub" id="loader-text">正在加载实拍 HDRI 光照与 Meshy 7.5 超跑车库…</div>
+    </div>
+
+    <div id="topbar">
+      <div class="brand-card">
+        <div>
+          <div class="brand-title">迈阿密极速 · 3D 写实展厅</div>
+          <div class="brand-sub">Meshy 7.5 + Add Low-poly 超跑车库与实时法线实验室</div>
+        </div>
+      </div>
+      <div class="live-metrics">
+        <span>帧率 <b id="fps-val">60</b> FPS</span>
+        <span class="metric-sep"></span>
+        <span>当前三角面数 <b id="tri-val">—</b></span>
+        <span class="metric-sep"></span>
+        <span>网格版本 <b id="mesh-tier-val">Add Low-poly 低模</b></span>
+      </div>
+    </div>
+
+    <div id="model-toast">正在切换模型…</div>
+
+    <aside id="garage-panel">
+      <div class="panel-head">
+        <h2>迈阿密超跑车库与地标</h2>
+        <span>共 10 件</span>
+      </div>
+      <div id="asset-list"></div>
+    </aside>
+
+    <aside id="lab-panel">
+      <div>
+        <div class="spec-title" id="spec-name">威龙 Veyra W16</div>
+        <div class="spec-sub" id="spec-sub">皇室蓝碳纤维旗舰超跑</div>
+        <div class="spec-desc" id="spec-desc"></div>
+        <div class="stat-bars" id="stat-bars">
+          <div class="stat-row"><span>极速</span><div class="bar-bg"><div class="bar-fill" id="bar-speed"></div></div><b id="val-speed">99</b></div>
+          <div class="stat-row"><span>加速</span><div class="bar-bg"><div class="bar-fill" id="bar-accel"></div></div><b id="val-accel">96</b></div>
+          <div class="stat-row"><span>漂移</span><div class="bar-bg"><div class="bar-fill" id="bar-drift"></div></div><b id="val-drift">88</b></div>
+        </div>
+      </div>
+
+      <div class="lab-section">
+        <div class="lab-label">Meshy 7.5 + Add Low-poly 对比实验室</div>
+        <div class="poly-compare">
+          <div class="poly-col">
+            <div class="k">原始高模面数</div>
+            <div class="v" id="high-poly-num">1,868,084</div>
+          </div>
+          <div class="poly-col">
+            <div class="k">Add Low-poly 低模</div>
+            <div class="v good" id="low-poly-num">28,554 (-98.5%)</div>
+          </div>
+        </div>
+        <div class="btn-grid">
+          <button class="lab-btn active" id="btn-tier-low">低模版本</button>
+          <button class="lab-btn" id="btn-tier-high">高模版本</button>
+          <button class="lab-btn active" id="btn-normal">法线贴图：开</button>
+          <button class="lab-btn" id="btn-wire">线框透视：关</button>
+          <button class="lab-btn" id="btn-greybox">灰盒对比：关</button>
+          <button class="lab-btn active" id="btn-spin">展台旋转：开</button>
+        </div>
+      </div>
+    </aside>
+
+    <div id="bottom-bar">
+      <div class="cam-dock">
+        <button class="dock-btn active" id="btn-env-sunset">落日海岸 HDRI</button>
+        <button class="dock-btn" id="btn-env-plaza">奢华展厅 HDRI</button>
+        <button class="dock-btn" id="btn-cam-front">前 3/4 视角</button>
+        <button class="dock-btn" id="btn-cam-rear">车尾视角</button>
+        <button class="dock-btn" id="btn-cam-detail">细节特写</button>
+      </div>
+      <a id="drive-cta" href="./drive.html?car=veyra">开去迈阿密海滨大道飙车 &rarr;</a>
+    </div>
+
+  </body>
+</html>
